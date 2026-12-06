@@ -1,0 +1,28 @@
+{
+    "name": "ficha-profesional",
+    "private": true,
+    "version": "0.2.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && tsc --noEmit -p tsconfig.api.json && vite build",
+        "preview": "vite preview",
+        "hash-admin-password": "node scripts/hash-admin-password.mjs",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "pdf-lib": "^1.17.1",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "resend": "^6.38.0"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.6",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "@vitejs/plugin-react": "^5.2.0",
+        "typescript": "~5.7.2",
+        "vite": "^6.4.6",
+        "vitest": "^5.1.2"
+    }
+}

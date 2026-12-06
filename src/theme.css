@@ -1,0 +1,16 @@
+/* Identidad visual de myma, (paleta tomada de la imagen proporcionada): crema, arena, taupe y café. */
+:root {
+  --color-bg: #efe2d6;
+  --color-surface: rgb(255 251 247 / 0.93);
+  --color-text: #3a2c26;
+  --color-muted: #6b5850;
+  --color-accent: #7a5846;
+  --color-accent-strong: #5a3d2f;
+  --color-accent-soft: #f1e1d4;
+  --color-accent-contrast: #ffffff;
+  --color-border: #dcc6b6;
+  --color-error: #9b1c1c;
+  --font-body: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --radius: 18px;
+}
