@@ -52,7 +52,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
   const ttlDays = Number.isInteger(ttl) && ttl >= 1 && ttl <= 30 ? ttl : 7;
   const createdAt = new Date();
   const invitation: Invitation = {
-    id: randomBytes(24).toString("base64url"),
+    id: randomBytes(16).toString("base64url"),
     firstName: values.firstName,
     lastName: values.lastName,
     rut: values.rut,

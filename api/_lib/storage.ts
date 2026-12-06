@@ -70,29 +70,40 @@ function encryptionKey() {
 
 // El contenido del enlace va cifrado para que el RUT y el nombre no queden visibles en la URL.
 export function createInvitationToken(invitation: Invitation) {
+  const id = Buffer.from(invitation.id, "base64url");
+  const times = Buffer.alloc(8);
+  times.writeUInt32BE(Math.floor(new Date(invitation.createdAt).getTime() / 1000), 0);
+  times.writeUInt32BE(Math.floor(new Date(invitation.expiresAt).getTime() / 1000), 4);
+  const text = Buffer.from([invitation.firstName, invitation.lastName, invitation.rut].join("\n"), "utf8");
+  const plain = Buffer.concat([Buffer.from([id.length]), id, times, text]);
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", encryptionKey(), iv);
-  const encrypted = Buffer.concat([cipher.update(JSON.stringify(invitation), "utf8"), cipher.final()]);
-  const payload = Buffer.concat([iv, cipher.getAuthTag(), encrypted]).toString("base64url");
-  return `${payload}~${sign(`invitation:${payload}`)}`;
+  const encrypted = Buffer.concat([cipher.update(plain), cipher.final()]);
+  // La etiqueta de GCM ya autentica el contenido; no hace falta una firma adicional.
+  return Buffer.concat([iv, cipher.getAuthTag(), encrypted]).toString("base64url");
 }
 
 export function readInvitationToken(token: string): Invitation | null {
   try {
-    const [payload, signature] = token.split("~");
-    if (!payload || !signature) return null;
-    const expected = Buffer.from(sign(`invitation:${payload}`));
-    const provided = Buffer.from(signature);
-    if (expected.length !== provided.length || !timingSafeEqual(expected, provided)) {
-      return null;
-    }
-    const raw = Buffer.from(payload, "base64url");
+    const raw = Buffer.from(token, "base64url");
+    if (raw.length < 40) return null;
     const decipher = createDecipheriv("aes-256-gcm", encryptionKey(), raw.subarray(0, 12));
     decipher.setAuthTag(raw.subarray(12, 28));
-    const json = Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]).toString("utf8");
-    const data = JSON.parse(json) as Invitation;
-    if (new Date(data.expiresAt).getTime() <= Date.now()) return null;
-    return data;
+    const plain = Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]);
+    const idLength = plain[0];
+    const id = plain.subarray(1, 1 + idLength).toString("base64url");
+    const createdAt = plain.readUInt32BE(1 + idLength) * 1000;
+    const expiresAt = plain.readUInt32BE(5 + idLength) * 1000;
+    const [firstName, lastName, rut] = plain.subarray(9 + idLength).toString("utf8").split("\n");
+    if (!id || rut === undefined || expiresAt <= Date.now()) return null;
+    return {
+      id,
+      firstName,
+      lastName,
+      rut,
+      createdAt: new Date(createdAt).toISOString(),
+      expiresAt: new Date(expiresAt).toISOString(),
+    };
   } catch {
     return null;
   }
