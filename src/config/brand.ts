@@ -2,7 +2,7 @@
 // ser reemplazado con los datos entregados por ella antes del uso real.
 export const BRAND = {
   name: "myma,",
-  professionalName: "[PENDIENTE: nombre de la profesional]",
+  professionalName: "chicas",
   formTitle: "Ficha de antecedentes · Lifting de pestañas",
   formIntro: "Antes de tu cita, responde estas preguntas.",
   themeColor: "#f1e4da",
