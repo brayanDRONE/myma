@@ -135,7 +135,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   * { scroll-behavior: auto !important; }
 }
 
-.welcome-stage { position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem; overflow: auto; z-index: 1; }
+.welcome-stage { position: fixed; inset: 0; display: grid; place-items: center; align-content: center; gap: 0.75rem; padding: 1rem; overflow: auto; z-index: 1; }
 .welcome-stage::before {
   content: "";
   position: fixed;
@@ -146,14 +146,15 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   filter: blur(28px);
   z-index: -1;
 }
-.welcome-frame { position: relative; width: min(100%, 28rem, calc((100vh - 2rem) * 731 / 920)); aspect-ratio: 731 / 920; border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 40px rgb(60 40 30 / 0.3); }
-.welcome-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.welcome-frame { position: relative; width: min(100%, 28rem, calc((100vh - 5.5rem) * 2 / 3)); aspect-ratio: 2 / 3; border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 40px rgb(60 40 30 / 0.3); }
+.welcome-image { width: 100%; height: 100%; object-fit: contain; display: block; }
 .welcome-button {
   position: absolute;
   left: 50%;
-  bottom: 1.5%;
-  transform: translateX(-50%);
-  min-width: 10rem;
+  bottom: 5.2%;
+  transform: translate(-50%, 50%);
+  width: 55%;
+  min-width: 0;
   min-height: 2.5rem;
   padding-block: 0.25rem;
   background: rgb(255 252 249 / 0.92);
@@ -180,15 +181,17 @@ h2 { font-size: clamp(1.5rem, 5vw, 1.9rem); }
 input[type="text"], input[type="password"], input[type="tel"], input:not([type]), textarea { border-color: var(--color-border); background: #fffdfb; }
 button.primary { background: var(--color-accent-strong); border-color: var(--color-accent-strong); }
 button.secondary, a.secondary { color: var(--color-accent-strong); border-color: var(--color-accent); background: #fffaf6; }
-.welcome-button { background: rgb(255 250 246 / 0.94); color: var(--color-accent-strong); border-color: var(--color-accent-strong); }
+button.secondary.welcome-button { background: #fffaf6; color: var(--color-accent-strong); border-color: var(--color-accent-strong); }
 .demo-notice { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent-strong); text-align: center; }
 .consent-item { border-top-color: var(--color-border); }
 .banner { background: #fff5f3; }
 :focus-visible { outline-color: var(--color-accent-strong); }
 /* Superficies cálidas en lugar de blanco */
-:root { --color-surface: rgb(236 214 197 / 0.78); }
+:root { --color-surface: rgb(236 214 197 / 0.78); --color-question-bg: rgb(246 232 221 / 0.55); }
+.brand-header { background: #ecdacb; }
+.brand-overlay, .brand-overlay h1 { color: var(--color-text); }
 .card { background: var(--color-surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: rgb(255 255 255 / 0.35); }
-.question { background: rgb(246 232 221 / 0.55); border-color: rgb(122 88 70 / 0.35); }
+.question { background: var(--color-question-bg); border-color: rgb(122 88 70 / 0.35); }
 .option { background: rgb(255 246 238 / 0.65); }
 .option:has(input:checked) { background: #e2c3ac; }
 input[type="text"], input[type="password"], input[type="tel"], input:not([type]), textarea { background: rgb(250 240 232 / 0.85); border-color: rgb(122 88 70 / 0.45); }

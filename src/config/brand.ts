@@ -9,9 +9,9 @@ export const BRAND = {
   // Rutas dentro de /public para imágenes estáticas proporcionadas por la
   // profesional. null = no hay imagen disponible (se usa un fondo   sobrio).
   images: {
-      formBackground: "/images/fondo-formulario.jpg" as string | null,
+    formBackground: null as string | null,
     logo: "/images/logo-myma.png" as string | null, // círculo del logo recortado de la imagen de bienvenida
-    welcome: "/images/bienvenida.jpg" as string | null,
+    welcome: "/images/bienvenida.png" as string | null,
   },
 };
 
